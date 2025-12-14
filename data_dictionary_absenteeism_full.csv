@@ -1,0 +1,29 @@
+field,dtype,example,description
+EMPLOYEEID,int64,470,Employee identifier
+PERSONNUM,object,1035447,Employee/person number
+EVENTDATE,datetime64[ns],2025-10-01 00:00:00,Work date
+day_total_hours,float64,8.0,Total hours recorded across all paycodes for the day
+day_regular_hours,float64,8.0,Total regular hours for the day (REGULAR paycode)
+day_overtime_hours,float64,0.0,Total overtime hours for the day
+distinct_paycodes,int64,1,Number of distinct paycodes used that day
+any_absence_row,bool,False,"1 if any paycode row indicates absence-like code (ABS/CALL), else 0"
+any_exception,int64,0,"1 if exceptions flag present on any row, else 0"
+absent_flag,int64,0,"Absence proxy label for the day (1 absent, 0 present)"
+primary_laboracct,object,48266,Most frequent labor account for employee on that day (proxy department)
+dow,int32,2,Day of week (0=Mon ... 6=Sun)
+week,int64,40,ISO week number
+target_nextday_absent,int64,0,Model target: whether the employee is absent the next day
+lag1_absent,float64,0.0,Absence indicator lagged by 1 days
+lag2_absent,float64,0.0,Absence indicator lagged by 2 days
+lag3_absent,float64,0.0,Absence indicator lagged by 3 days
+lag5_absent,float64,0.0,Absence indicator lagged by 5 days
+lag1_reg_hrs,float64,8.0,Regular hours lagged by 1 days
+lag2_reg_hrs,float64,8.0,Regular hours lagged by 2 days
+lag3_reg_hrs,float64,8.0,Regular hours lagged by 3 days
+lag5_reg_hrs,float64,8.0,Regular hours lagged by 5 days
+lag1_ot_hrs,float64,0.0,Overtime hours lagged by 1 days
+lag2_ot_hrs,float64,0.0,Overtime hours lagged by 2 days
+lag3_ot_hrs,float64,0.0,Overtime hours lagged by 3 days
+lag5_ot_hrs,float64,0.0,Overtime hours lagged by 5 days
+roll7_abs_rate,float64,0.0,7-day rolling metric (using prior days only)
+roll14_abs_rate,float64,0.0,14-day rolling metric (using prior days only)
